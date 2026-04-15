@@ -1,0 +1,228 @@
+.bookings-page {
+  padding: 20px 0;
+}
+
+.bookings-list {
+  margin-bottom: 30px;
+}
+
+.booking-card {
+  background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(55, 65, 81, 0.75);
+  margin-bottom: 15px;
+}
+
+.booking-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 15px;
+}
+
+.booking-card-header h3 {
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.booking-user {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-top: 5px;
+}
+
+.booking-details {
+  margin-bottom: 15px;
+  color: #d1d5db;
+}
+
+.booking-details p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.rejected-reason {
+  color: #dc3545;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #111827;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(circle at top left, #020617 0, #020617 55%);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.85);
+}
+
+.empty-state p {
+  margin-bottom: 20px;
+  color: #e5e7eb;
+  font-size: 16px;
+}
+
+.booking-calendar {
+  margin-top: 30px;
+  padding: 22px 20px 18px;
+  background: radial-gradient(circle at top left, #020617 0, #020617 55%);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.85);
+}
+
+.booking-calendar h2 {
+  margin-bottom: 6px;
+  color: #e5e7eb;
+  font-size: 18px;
+}
+
+.booking-calendar-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+.booking-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.booking-calendar-column {
+  border-radius: 10px;
+  background-color: #020617;
+  border: 1px solid #1f2937;
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+}
+
+.booking-calendar-day {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.booking-calendar-day-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+
+.booking-calendar-day-date {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.booking-calendar-slot-list {
+  padding: 10px 10px 8px;
+  overflow-y: auto;
+}
+
+.booking-calendar-empty {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 18px 8px;
+}
+
+.booking-calendar-slot {
+  background-color: #eef2ff;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #4f46e5;
+}
+
+.booking-calendar-slot-time {
+  font-size: 11px;
+  color: #4b5563;
+  margin-bottom: 2px;
+}
+
+.booking-calendar-slot-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.booking-calendar-slot-meta {
+  margin-top: 2px;
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.booking-calendar-slot.status-pending {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.booking-calendar-slot.status-approved {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+}
+
+.booking-calendar-slot.status-rejected {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+}
+
+.booking-calendar-slot.status-completed {
+  background-color: #e0f2fe;
+  border-color: #0284c7;
+}
+
+.priority-breakdown {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(75, 85, 99, 0.6);
+  font-size: 13px;
+}
+
+.priority-breakdown-formula {
+  margin: 0 0 10px;
+  color: #93c5fd;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.priority-breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.priority-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+  color: #e5e7eb;
+}
+
+.priority-breakdown-list li:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  color: #fde68a;
+}
+
+.modal-success-lead {
+  margin: 0 0 12px;
+  color: #9ca3af;
+  font-size: 14px;
+}

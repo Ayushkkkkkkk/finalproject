@@ -1,0 +1,138 @@
+// Smart Campus Resource Optimization & Booking Platform
+// Database Schema - Normalized PostgreSQL Design
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  FACULTY
+  STUDENT
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+  CANCELLED
+}
+
+enum ResourceCategory {
+  CLASSROOM
+  LAB
+  SEMINAR_HALL
+  EQUIPMENT
+}
+
+enum EquipmentType {
+  PROJECTOR
+  CAMERA
+  LAB_KIT
+  OTHER
+}
+
+// User Management
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  role      UserRole @default(STUDENT)
+  department String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  bookings Booking[]
+
+  @@map("users")
+}
+
+// Campus Resources
+model Resource {
+  id          String          @id @default(uuid())
+  name        String
+  description String?
+  category    ResourceCategory
+  capacity    Int?            // For rooms (classrooms, labs, halls)
+  location    String?
+  isActive    Boolean         @default(true)
+  
+  // Equipment-specific fields
+  equipmentType EquipmentType?
+  serialNumber  String?
+  
+  // Availability windows (JSON stored as string, parsed in application)
+  availabilityWindows String? // JSON: [{day: "MONDAY", startTime: "09:00", endTime: "17:00"}]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  bookings Booking[]
+
+  @@map("resources")
+  @@index([category, isActive])
+}
+
+// Booking Requests
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  resourceId  String
+  status      BookingStatus @default(PENDING)
+  
+  // Time slot
+  startTime   DateTime
+  endTime     DateTime
+  
+  // Booking details
+  purpose     String
+  priority    Int           @default(0) // Calculated by priority algorithm
+  priorityScore Float?      // Final score from priority algorithm
+  // How busy the resource was (0–1) and demand multiplier at booking time — for Admin/Faculty only demandFactor > 1 when load is high
+  priorityResourceDemand Float?
+  priorityDemandFactor   Float?
+  priorityBreakdown     Json? // role, loyalty, base, purpose, demand, time, urgency, final
+
+  // Admin actions
+  approvedBy  String?       // Admin user ID
+  rejectedReason String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  completedAt DateTime?
+
+  // Relations
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@map("bookings")
+  @@index([resourceId, startTime, endTime])
+  @@index([userId])
+  @@index([status])
+}
+
+// Analytics - Usage tracking (can be materialized or computed)
+model ResourceUsage {
+  id          String   @id @default(uuid())
+  resourceId  String
+  bookingId   String?  // Nullable for aggregated stats
+  date        DateTime
+  hour        Int      // 0-23
+  usageCount  Int      @default(1)
+  totalHours  Float    @default(0)
+  
+  createdAt   DateTime @default(now())
+
+  @@map("resource_usage")
+  @@index([resourceId, date, hour])
+}

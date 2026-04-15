@@ -1,0 +1,140 @@
+.analytics-page {
+  padding: 20px 0;
+}
+
+.page-subtitle {
+  color: #9ca3af;
+  margin-bottom: 30px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+.analytics-card {
+  background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(55, 65, 81, 0.7);
+}
+
+.analytics-card h2 {
+  margin-bottom: 20px;
+  color: #e5e7eb;
+  font-size: 20px;
+  border-bottom: 2px solid rgba(55, 65, 81, 0.8);
+  padding-bottom: 10px;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #020617;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+}
+
+.stat-rank {
+  font-size: 24px;
+  font-weight: bold;
+  color: #60a5fa;
+  min-width: 40px;
+  text-align: center;
+}
+
+.stat-details {
+  flex: 1;
+}
+
+.stat-name {
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 5px;
+}
+
+.stat-metrics {
+  display: flex;
+  gap: 15px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.stat-metrics span {
+  padding: 4px 8px;
+  background-color: #020617;
+  border-radius: 4px;
+}
+
+.peak-hours-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.peak-hour-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.peak-hour-label {
+  min-width: 120px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.peak-hour-bar-container {
+  flex: 1;
+  height: 30px;
+  background-color: #111827;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.peak-hour-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: width 0.3s;
+}
+
+.category-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-item {
+  padding: 15px;
+  background-color: #020617;
+  border-radius: 6px;
+  border-left: 4px solid #60a5fa;
+}
+
+.category-header {
+  margin-bottom: 10px;
+  color: #e5e7eb;
+}
+
+.category-metrics {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: #d1d5db;
+}
